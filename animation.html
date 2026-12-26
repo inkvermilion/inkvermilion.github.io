@@ -2,66 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D/2D — Zio Song</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D/2D, Zio Song</title>
+<meta name="claude:search" content="Portfolio website of Zio Song, 3D animator and artist: a vermilion title overprinted by an ink guardian beast, animation clips, ink drawings, sketchbook, about and contact.">
 <meta name="description" content="Portfolio of Zio Song, 3D animator and artist based in Ottawa, Canada. Maya animation, life drawing, and oil pastel.">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<nav aria-label="Main">
+  <a class="seal" href="index.html" aria-label="Zio Song, home">Zio<br>Song</a>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+</nav>
 
-<header>
-  <div class="topbar"><nav>
-    <a class="logo" href="index.html" style="text-decoration:none">ZioSong</a>
-    <div class="links">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-    </div>
-  </nav></div>
-</header>
-
+<div id="page" class="sub dark">
 <main>
-  <section>
-    <a class="back-link" href="index.html#work">&#8592; Back</a>
-    <h2>3D/2D</h2>
-    <article class="card" id="wonder-walk">
-      <video controls preload="metadata" playsinline width="1280" height="1024" poster="images/wonder-walk-poster.jpg">
-        <source src="images/wonder-walk.mp4" type="video/mp4">
-      </video>
-      <div class="card-text">
-        <h3>Wonder Walk</h3>
-        <p>3D character animation in Maya — a short walk-cycle study.</p>
-      </div>
-    </article>
-    <article class="card" id="lipsync">
-      <video controls preload="metadata" playsinline width="1648" height="1072" poster="images/lipsync-poster.jpg">
-        <source src="images/lipsync.mp4" type="video/mp4">
-      </video>
-      <div class="card-text">
-        <h3>Lipsync</h3>
-        <p>3D character animation in Maya — a lip-sync and acting study.</p>
-      </div>
-    </article>
-    <article class="card" id="parkour">
-      <video controls preload="metadata" playsinline width="1744" height="1136" poster="images/parkour-poster.jpg">
-        <source src="images/parkour.mp4" type="video/mp4">
-      </video>
-      <div class="card-text">
-        <h3>Parkour</h3>
-        <p>3D character animation in Maya — a locomotion and parkour study.</p>
-      </div>
-    </article>
-  </section>
+  <a class="back" href="index.html#work">Back to all work</a>
+  <h1><span class="split">3D/2D</span></h1>
+  <div class="reel">
+    <figure class="lead" id="wonder-walk">
+      <div class="clip" style="--r:1280/1024"><video muted loop playsinline preload="metadata" poster="images/wonder-walk-poster.jpg" src="images/wonder-walk.mp4"></video><button type="button" aria-label="Play with sound: Wonder Walk">Play with sound</button></div>
+      <figcaption><b>Wonder Walk</b><span>3D character animation in Maya. A short walk-cycle study.</span></figcaption>
+    </figure>
+    <figure id="lipsync">
+      <div class="clip" style="--r:1648/1072"><video muted loop playsinline preload="metadata" poster="images/lipsync-poster.jpg" src="images/lipsync.mp4"></video><button type="button" aria-label="Play with sound: Lipsync">Play with sound</button></div>
+      <figcaption><b>Lipsync</b><span>3D character animation in Maya. A lip-sync and acting study.</span></figcaption>
+    </figure>
+    <figure id="parkour">
+      <div class="clip" style="--r:1744/1136"><video muted loop playsinline preload="metadata" poster="images/parkour-poster.jpg" src="images/parkour.mp4"></video><button type="button" aria-label="Play: Parkour">Play</button></div>
+      <figcaption><b>Parkour</b><span>3D character animation in Maya. A locomotion and parkour study.</span></figcaption>
+    </figure>
+  </div>
 </main>
 
-<footer>
-  <p>© 2026 Zio Song · Ottawa, Canada</p>
+<footer id="contact">
+  <h2>Contact</h2>
+  <p>Open to animation opportunities, collaborations, and commissions.</p>
+  <a class="mail" href="mailto:ziosongart@gmail.com" aria-label="ziosongart@gmail.com"><span class="split">ziosongart</span><wbr><span class="split">@gmail.com</span></a>
+  <div class="foot"><a class="insta" href="https://www.instagram.com/ink_vermilion/" target="_blank" rel="noopener"><img src="icons/instagram.svg" alt="" width="22" height="22">Instagram @ink_vermilion</a><span>© 2026 Zio Song, Ottawa, Canada</span></div>
 </footer>
+</div>
 
+<dialog id="viewer" aria-label="Artwork viewer">
+  <button type="button" class="x" id="vclose" aria-label="Close">×</button>
+  <button type="button" class="p" id="vprev" aria-label="Previous drawing">‹</button>
+  <img id="vimg" alt="">
+  <button type="button" class="n" id="vnext" aria-label="Next drawing">›</button>
+  <p id="vcap"></p>
+</dialog>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
 <script src="script.js"></script>
-
 </body>
 </html>

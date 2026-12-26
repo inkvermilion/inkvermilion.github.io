@@ -2,57 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sketchbook — Zio Song</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketchbook, Zio Song</title>
+<meta name="claude:search" content="Portfolio website of Zio Song, 3D animator and artist: a vermilion title overprinted by an ink guardian beast, animation clips, ink drawings, sketchbook, about and contact.">
 <meta name="description" content="Portfolio of Zio Song, 3D animator and artist based in Ottawa, Canada. Maya animation, life drawing, and oil pastel.">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<nav aria-label="Main">
+  <a class="seal" href="index.html" aria-label="Zio Song, home">Zio<br>Song</a>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
+</nav>
 
-<header>
-  <div class="topbar"><nav>
-    <a class="logo" href="index.html" style="text-decoration:none">ZioSong</a>
-    <div class="links">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-    </div>
-  </nav></div>
-</header>
-
+<div id="page" class="sub">
 <main>
-  <section>
-    <a class="back-link" href="index.html#work">&#8592; Back</a>
-    <h2>Sketchbook</h2>
-    <!-- ===== Artwork carousel — slides follow the order of the files Zio attached ===== -->
-    <div class="carousel" id="carousel" aria-label="Artwork slider">
-      <div class="carousel-track" id="carousel-track">
-        <div class="carousel-slide"><img src="images/cyborg-couple.jpg" alt="Ink and watercolour drawing of a cyborg couple standing with a small creature, a red heart on the man's shoulder"></div>
-        <div class="carousel-slide"><img src="images/ink-crowd.jpg" alt="Dense black ink drawing of a tangled crowd of figures"></div>
-        <div class="carousel-slide"><img src="images/nature-study-1.jpg" alt="Ink nature studies: pine cone, oak leaves, trees and mushrooms"></div>
-        <div class="carousel-slide"><img src="images/nature-study-2.jpg" alt="Ink nature studies: willow tree, mushrooms, a snail and a hollow log"></div>
-        <div class="carousel-slide"><img src="images/crime-scene.jpg" alt="Ink drawing of investigators examining a crime scene with numbered evidence markers"></div>
-      </div>
-      <!-- Click the left half of the stage for the previous photo, the right half for the next -->
-      <button class="carousel-zone prev" id="zone-prev" aria-label="Previous photo"></button>
-      <button class="carousel-zone next" id="zone-next" aria-label="Next photo"></button>
-      <div class="carousel-controls">
-        <button class="carousel-arrow" id="car-prev" aria-label="Previous photo">&#8249;</button>
-        <div class="carousel-dots" id="car-dots"></div>
-        <button class="carousel-arrow" id="car-next" aria-label="Next photo">&#8250;</button>
-      </div>
+  <a class="back" href="index.html#work">Back to all work</a>
+  <h1><span class="split">Sketchbook</span></h1>
+  <div class="carousel" id="carousel" role="region" aria-label="Sketchbook pages">
+    <div class="pages" id="pages">
+      <div class="page"><img src="images/cyborg-couple.webp" width="1086" height="1448" alt="Ink and watercolour drawing of a cyborg couple standing with a small creature, a red heart on the man's shoulder"></div>
+      <div class="page"><img src="images/ink-crowd.webp" width="862" height="1150" alt="Dense black ink drawing of a tangled crowd of figures"></div>
+      <div class="page"><img src="images/nature-study-1.webp" width="1657" height="1243" alt="Ink nature studies: pine cone, oak leaves, trees and mushrooms"></div>
+      <div class="page"><img src="images/nature-study-2.webp" width="1569" height="1157" alt="Ink nature studies: willow tree, mushrooms, a snail and a hollow log"></div>
+      <div class="page"><img src="images/crime-scene.webp" width="1212" height="1616" alt="Ink drawing of investigators examining a crime scene with numbered evidence markers"></div>
     </div>
-  </section>
+    <button type="button" class="zone l" id="zprev" aria-label="Previous page"></button>
+    <button type="button" class="zone r" id="znext" aria-label="Next page"></button>
+  </div>
+  <div class="controls"><button type="button" id="cprev" aria-label="Previous page">‹</button><div class="dots" id="dots"></div><button type="button" id="cnext" aria-label="Next page">›</button></div>
 </main>
 
-<footer>
-  <p>© 2026 Zio Song · Ottawa, Canada</p>
+<footer id="contact">
+  <h2>Contact</h2>
+  <p>Open to animation opportunities, collaborations, and commissions.</p>
+  <a class="mail" href="mailto:ziosongart@gmail.com" aria-label="ziosongart@gmail.com"><span class="split">ziosongart</span><wbr><span class="split">@gmail.com</span></a>
+  <div class="foot"><a class="insta" href="https://www.instagram.com/ink_vermilion/" target="_blank" rel="noopener"><img src="icons/instagram.svg" alt="" width="22" height="22">Instagram @ink_vermilion</a><span>© 2026 Zio Song, Ottawa, Canada</span></div>
 </footer>
+</div>
 
+<dialog id="viewer" aria-label="Artwork viewer">
+  <button type="button" class="x" id="vclose" aria-label="Close">×</button>
+  <button type="button" class="p" id="vprev" aria-label="Previous drawing">‹</button>
+  <img id="vimg" alt="">
+  <button type="button" class="n" id="vnext" aria-label="Next drawing">›</button>
+  <p id="vcap"></p>
+</dialog>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
 <script src="script.js"></script>
-
 </body>
 </html>
